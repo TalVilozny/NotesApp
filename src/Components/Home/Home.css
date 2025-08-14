@@ -1,0 +1,232 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  overflow-y: hidden;
+}
+
+.PageWrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+}
+
+.Page {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.Sidebar {
+  background-color: #090c12;
+  width: 17%;
+  height: 100%;
+  padding: 25px 16px 0px 16px;
+  box-shadow: 8px 0 9px -2px hsl(0, 0%, 0%, 40%);
+  color: #e2ebf4;
+  position: relative;
+  z-index: 1;
+}
+
+.Main {
+  background-color: #0a0c11;
+  width: 83%;
+  height: 100%;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.AddNote {
+  background-color: #4945d7;
+  box-shadow: 0 0 13px 3px hsl(0, 0%, 0%, 20%) inset;
+  width: 120px;
+  height: 37px;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-size: 15px;
+  color: white;
+  text-decoration: none;
+  border: none;
+  position: absolute;
+  right: 16px;
+}
+
+.AddNote img {
+  margin-right: 8px;
+}
+
+.AddNote:active {
+  border-style: outset;
+  transform: translateY(2px);
+}
+
+.Logo {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.AddNote:hover {
+  background-color: #3632a0;
+  cursor: pointer;
+}
+
+.Return {
+  position: absolute;
+  top: 8px;
+}
+
+.Line {
+  width: 100%;
+  height: 1px;
+  background-color: #4943d6;
+}
+
+.ReturnButton {
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  left: 20px;
+  border: none;
+  background-color: transparent;
+}
+
+.IntroContainer {
+  display: flex;
+  align-items: center;
+}
+
+.Introduction {
+  color: #e2ebf4;
+  text-align: center;
+}
+
+.ReturnHidden,
+.LineHidden,
+.SavedHidden {
+  display: none;
+}
+
+.OpenedNotes {
+  display: flex;
+  font-weight: 500;
+  gap: 35px;
+  flex-direction: column;
+  margin-top: 130px;
+  color: #e2ebf4;
+}
+
+.OpenedNotes a {
+  text-decoration: none;
+  color: #e2ebf4;
+}
+
+.MyNotesAppLogo a {
+  text-decoration: none;
+  color: #e2ebf4;
+}
+
+.ReturnButton a {
+  text-decoration: none;
+  color: #e2ebf4;
+}
+
+.CreatedNote img {
+  position: absolute;
+  right: 16px;
+  margin-top: 3px;
+}
+
+.OpenedNotesMobile {
+  display: flex;
+  font-weight: 500;
+  gap: 35px;
+  flex-direction: column;
+  margin-top: 130px;
+  color: #e2ebf4;
+}
+
+.CreatedNoteMobile img {
+  position: absolute;
+  right: 16px;
+  margin-top: 3px;
+}
+
+@media (max-width: 350px) {
+  .Page {
+    flex-direction: column;
+  }
+
+  .Sidebar {
+    width: 100%;
+    padding: 0px;
+    height: 20%;
+  }
+
+  .LineHidden {
+    display: block;
+  }
+
+  .Logo {
+    margin-bottom: 7px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+  }
+
+  .Main {
+    width: 100%;
+    height: 80%;
+    z-index: 4;
+    background-color: #090c12;
+    justify-content: start;
+  }
+
+  .Rectangle {
+    margin-top: 0;
+    height: 100%;
+  }
+
+  .Note {
+    margin-bottom: 0;
+    height: 73%;
+  }
+
+  .AddNote {
+    display: block;
+  }
+
+  .ReturnHidden {
+    display: block;
+  }
+
+  .Introduction {
+    font-size: 25px;
+    display: none;
+  }
+
+  /* .OpenedNotesMobile {
+    margin-top: 0px;
+    border-radius: 5px;
+    height: min-content;
+    width: 100%;
+    margin: 0 12px 0 12px;
+    background-color: #080a10;
+    padding: 12px 12px 12px 12px;
+  }
+
+  .OpenedNotesMobile img {
+    right: 30px;
+  } */
+}
+
+/* @media (min-width: 350px) {
+  .OpenedNotesMobile {
+    display: none;
+  }
+} */
