@@ -10,12 +10,23 @@ export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
     ID: "",
     Title: "",
     Note: "",
+    Priority: "",
   });
   const [Saved, ToggleSave] = useState(false);
   const { ID } = useParams();
 
   useEffect(() => {
-    const SavedNotes = JSON.parse(localStorage.getItem("Notes")) || [];
+    let SavedNotes = [];
+    try {
+      const notesData = localStorage.getItem("Notes");
+      if (notesData && notesData !== "undefined") {
+        SavedNotes = JSON.parse(notesData);
+      }
+    } catch (error) {
+      console.error("Error parsing notes from localStorage:", error);
+      localStorage.setItem("Notes", JSON.stringify([]));
+    }
+
     SetNotes(SavedNotes);
 
     if (SelectedNoteID) {
@@ -28,33 +39,63 @@ export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
       }
     }
 
-    if (ID && ID) {
+    if (ID && ID !== "undefined") {
       const NoteParam = SavedNotes.find(
         (Note) => Note.ID === ID || Note.ID === parseInt(ID)
       );
 
       if (NoteParam) {
         SetCurrentNote(NoteParam);
+      } else if (ID !== "undefined") {
+        const newNote = {
+          ID: ID,
+          Title: `Note ${SavedNotes.length + 1}`,
+          Note: "",
+          Priority: "",
+        };
+        SetCurrentNote(newNote);
       }
     }
   }, [SelectedNoteID, ID]);
 
   const onBlur = () => {
-    let UpdatedNotes;
     if (!CurrentNote.ID) {
-    } else {
-      const NoteExists = Notes.some((Note) => Note.ID === CurrentNote.ID);
+      const SavedNotes = Notes || [];
+      const newId = (SavedNotes.length + 1).toString();
+      const newNote = {
+        ...CurrentNote,
+        ID: newId,
+        Title: CurrentNote.Title || `Note ${newId}`,
+      };
 
-      if (NoteExists) {
-        UpdatedNotes = Notes.map((Note) =>
-          Note.ID === CurrentNote.ID ? CurrentNote : Note
-        );
-      } else {
-        UpdatedNotes = [...Notes, CurrentNote];
+      const UpdatedNotes = [...SavedNotes, newNote];
+      SetNotes(UpdatedNotes);
+      SetCurrentNote(newNote);
+
+      localStorage.setItem("Notes", JSON.stringify(UpdatedNotes));
+
+      if (UpdateSidebar) {
+        UpdateSidebar();
       }
+
+      ToggleSave(true);
+      setTimeout(() => ToggleSave(false), 1000);
+      return;
+    }
+
+    const NoteExists = Notes.some((Note) => Note.ID === CurrentNote.ID);
+    let UpdatedNotes;
+
+    if (NoteExists) {
+      UpdatedNotes = Notes.map((Note) =>
+        Note.ID === CurrentNote.ID ? CurrentNote : Note
+      );
+    } else {
+      UpdatedNotes = [...Notes, CurrentNote];
     }
 
     SetNotes(UpdatedNotes);
+
     localStorage.setItem("Notes", JSON.stringify(UpdatedNotes));
 
     if (UpdateSidebar) {
@@ -65,13 +106,18 @@ export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
     setTimeout(() => ToggleSave(false), 1000);
   };
 
+  const HandlePriorityChange = (e) => {
+    SetCurrentNote({ ...CurrentNote, Priority: e.target.value });
+    setTimeout(() => onBlur(), 0);
+  };
+
   return (
     <>
       <div className="Rectangle">
         {Saved && <h4 className="Saved">Saved!</h4>}
         <h5>Title</h5>
         <input
-          value={CurrentNote.Title}
+          value={CurrentNote.Title || ""}
           onChange={(e) =>
             SetCurrentNote({ ...CurrentNote, Title: e.target.value })
           }
@@ -80,9 +126,25 @@ export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
           type="text"
           placeholder="Your title here"
         ></input>
+        <h5>Priority</h5>
+        <div className="PriorityContainer">
+          <select
+            value={CurrentNote.Priority || ""}
+            onChange={HandlePriorityChange}
+            id="PriorityOptions"
+            className="Priority"
+          >
+            <option className="PriorityDisabled" value="" disabled hidden>
+              Priority
+            </option>
+            <option value="HighPriority">High Priority</option>
+            <option value="MediumPriority">Medium Priority</option>
+            <option value="LowPriority">Low Priority</option>
+          </select>
+        </div>
         <h5>Note</h5>
         <textarea
-          value={CurrentNote.Note}
+          value={CurrentNote.Note || ""}
           onChange={(e) =>
             SetCurrentNote({ ...CurrentNote, Note: e.target.value })
           }
