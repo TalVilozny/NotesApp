@@ -34,11 +34,13 @@
 
 .Main {
   background-color: #0a0c11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0px 0px 0px;
   width: 83%;
   height: 100%;
   z-index: 0;
-  display: flex;
-  justify-content: center;
 }
 
 .AddNote {
@@ -51,6 +53,9 @@
   font-size: 15px;
   color: white;
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: none;
   position: absolute;
   right: 16px;
@@ -100,11 +105,14 @@
 .IntroContainer {
   display: flex;
   align-items: center;
+  justify-content: center;
+  margin-top: 300px;
 }
 
 .Introduction {
   color: #e2ebf4;
   text-align: center;
+  justify-content: center;
 }
 
 .ReturnHidden,
@@ -214,6 +222,21 @@
 
   .AddNote {
     display: block;
+    background-color: #4945d7;
+    box-shadow: 0 0 13px 3px hsl(0, 0%, 0%, 20%) inset;
+    width: 130px;
+    height: 43px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 15px;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 16px;
+    border: none;
   }
 
   .ReturnHidden {
@@ -253,5 +276,11 @@
     margin-top: 25px;
     font-size: 20px;
     margin-bottom: 10px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(242, 64%, 55%, 0%) #1a1a1a;
+    overflow-y: auto;
   }
 }

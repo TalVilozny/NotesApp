@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import UserIcon from "./Components/Icons/user.png";
+import { createContext, useContext, useState } from "react";
+
 const DefaultValues = {
   User: {},
   SetUser: () => {},
@@ -9,7 +9,7 @@ const UserContext = createContext(DefaultValues);
 export function UserProvider({ children }) {
   const [User, SetUser] = useState({
     name: "User1",
-    avatarUrl: { UserIcon },
+    AvatarUrl: "",
   });
 
   return (

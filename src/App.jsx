@@ -1,15 +1,18 @@
 import { useState, useEffect } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router";
+import { UseUser } from "./Contexts/UserContext.jsx";
 import AddNote from "./Components/AddNote/AddNote";
 import Error from "./Components/Error/Error";
 import "./Components/Home/Home.css";
 import PlusIcon from "./Components/Icons/plus.png";
 import NotesApp from "./Components/Home/NotesApp";
-import UserIcon from "./Components/Icons/user.png";
 import Arrow from "./Components/Icons/arrow.png";
 import Return from "./Components/Icons/return.png";
+import User from "./Components/User/User";
+import ChangeUser from "./Components/User/ChangeUser";
 
 function App() {
+  const { User: CurrentUser } = UseUser();
   const [IsNote, SetIsNote] = useState([]);
   const [SelectedNoteID, SetSelectedNoteID] = useState(null);
   const [RefreshSidebar, SetRefreshSidebar] = useState(0);
@@ -24,6 +27,8 @@ function App() {
 
   const Location = useLocation();
   const NotesAppPath = Location.pathname === "/NotesApp";
+
+  const getUserNotesKey = () => `Notes_${CurrentUser.name || "User1"}`;
 
   useEffect(() => {
     const HandleResize = () => {
@@ -57,17 +62,18 @@ function App() {
 
   useEffect(() => {
     let SavedNotes = [];
+    const userNotesKey = getUserNotesKey();
     try {
-      const notesData = localStorage.getItem("Notes");
+      const notesData = localStorage.getItem(userNotesKey);
 
       if (notesData && notesData !== "undefined") {
         SavedNotes = JSON.parse(notesData);
       } else {
-        localStorage.setItem("Notes", JSON.stringify([]));
+        localStorage.setItem(userNotesKey, JSON.stringify([]));
       }
     } catch (error) {
       console.error("Error parsing Notes from localStorage:", error);
-      localStorage.setItem("Notes", JSON.stringify([]));
+      localStorage.setItem(userNotesKey, JSON.stringify([]));
     }
 
     const GroupedByPriority = {
@@ -97,12 +103,13 @@ function App() {
       Priority: Note.Priority,
     }));
     SetIsNote(NoteTitle);
-  }, [RefreshSidebar]);
+  }, [RefreshSidebar, CurrentUser.name]);
 
   const HandleAddNote = () => {
     let SavedNotes = [];
+    const userNotesKey = getUserNotesKey();
     try {
-      const notesData = localStorage.getItem("Notes");
+      const notesData = localStorage.getItem(userNotesKey);
       if (notesData && notesData !== "undefined") {
         SavedNotes = JSON.parse(notesData);
       }
@@ -120,7 +127,7 @@ function App() {
     };
 
     const UpdatedNotes = [...SavedNotes, NewNote];
-    localStorage.setItem("Notes", JSON.stringify(UpdatedNotes));
+    localStorage.setItem(userNotesKey, JSON.stringify(UpdatedNotes));
 
     SetIsNote([...IsNote, { ID: CreateID, Title: NewNoteTitle }]);
     SetSelectedNoteID(CreateID);
@@ -157,7 +164,7 @@ function App() {
         <div className="Sidebar" style={{ height: SidebarHeight }}>
           <h2 className="Logo">
             <NavLink
-              to="NotesApp"
+              to="/AddNote/User"
               className={"NotesApp"}
               element={<NotesApp />}
             >
@@ -232,7 +239,10 @@ function App() {
           </div>
         </div>
         <div className="Main" style={{ height: MainHeight }}>
+          <User />
+
           <Routes>
+            <Route path="/AddNote/User" element={<ChangeUser />} />
             <Route
               index={true}
               element={<NotesApp UpdateSidebar={UpdateSidebar} />}

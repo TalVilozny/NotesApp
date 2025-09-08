@@ -3,8 +3,10 @@ import { useParams } from "react-router";
 import "./AddNote.css";
 import "../../App";
 import "../Home/Home.css";
+import { UseUser } from "../../Contexts/UserContext.jsx";
 
 export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
+  const { User } = UseUser();
   const [Notes, SetNotes] = useState([]);
   const [CurrentNote, SetCurrentNote] = useState({
     ID: "",
@@ -15,16 +17,19 @@ export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
   const [Saved, ToggleSave] = useState(false);
   const { ID } = useParams();
 
+  const GetUserKey = () => `Notes_${User.name || "User1"}`;
+
   useEffect(() => {
     let SavedNotes = [];
+    const UserNotesKey = GetUserKey();
     try {
-      const notesData = localStorage.getItem("Notes");
+      const notesData = localStorage.getItem(UserNotesKey);
       if (notesData && notesData !== "undefined") {
         SavedNotes = JSON.parse(notesData);
       }
     } catch (error) {
       console.error("Error parsing notes from localStorage:", error);
-      localStorage.setItem("Notes", JSON.stringify([]));
+      localStorage.setItem(UserNotesKey, JSON.stringify([]));
     }
 
     SetNotes(SavedNotes);
@@ -47,32 +52,44 @@ export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
       if (NoteParam) {
         SetCurrentNote(NoteParam);
       } else if (ID !== "undefined") {
-        const newNote = {
+        const NewNote = {
           ID: ID,
           Title: `Note ${SavedNotes.length + 1}`,
           Note: "",
           Priority: "",
         };
-        SetCurrentNote(newNote);
+        SetCurrentNote(NewNote);
       }
     }
-  }, [SelectedNoteID, ID]);
+  }, [SelectedNoteID, ID, User.name]);
+
+  const SaveNoteToLocalStorage = async (note) => {
+    try {
+      const NoteReference = ("Notes", note.ID);
+      await (NoteReference, note);
+      console.log("Note saved to LocalStorage:", note);
+    } catch (error) {
+      console.error("Error saving note to LocalStorage:", error);
+    }
+  };
 
   const onBlur = () => {
+    const UserNotesKey = GetUserKey();
     if (!CurrentNote.ID) {
       const SavedNotes = Notes || [];
-      const newId = (SavedNotes.length + 1).toString();
-      const newNote = {
+      const NewID = (SavedNotes.length + 1).toString();
+      const NewNote = {
         ...CurrentNote,
-        ID: newId,
-        Title: CurrentNote.Title || `Note ${newId}`,
+        ID: NewID,
+        Title: CurrentNote.Title || `Note ${NewID}`,
       };
 
-      const UpdatedNotes = [...SavedNotes, newNote];
+      const UpdatedNotes = [...SavedNotes, NewNote];
       SetNotes(UpdatedNotes);
-      SetCurrentNote(newNote);
+      SetCurrentNote(NewNote);
 
-      localStorage.setItem("Notes", JSON.stringify(UpdatedNotes));
+      localStorage.setItem(UserNotesKey, JSON.stringify(UpdatedNotes));
+      SaveNoteToLocalStorage(NewNote);
 
       if (UpdateSidebar) {
         UpdateSidebar();
@@ -96,7 +113,8 @@ export default function AddNote({ SelectedNoteID, UpdateSidebar }) {
 
     SetNotes(UpdatedNotes);
 
-    localStorage.setItem("Notes", JSON.stringify(UpdatedNotes));
+    localStorage.setItem(UserNotesKey, JSON.stringify(UpdatedNotes));
+    SaveNoteToLocalStorage(CurrentNote);
 
     if (UpdateSidebar) {
       UpdateSidebar();

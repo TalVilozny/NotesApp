@@ -1,0 +1,214 @@
+.UserIcon {
+  width: 26px;
+  height: 26px;
+}
+
+.UserContainer {
+  display: flex;
+  flex-direction: row;
+  height: 5%;
+  width: 90%;
+  font-size: 14px;
+  color: #e2ebf4;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 45px;
+  gap: 11px;
+}
+
+.ChangeUserContainer {
+  background-color: #0f1015;
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
+  border-radius: 30px;
+  color: #f7fbff;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  font-weight: 100;
+  padding: 20px 26px 25px 26px;
+  width: 500px;
+}
+
+.ChangeUserContainer h3 {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+.AddUser {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+}
+
+.UserInput {
+  background-color: #090b10;
+  box-shadow: 0 0 13px 3px hsl(0, 0%, 0%, 20%) inset;
+  color: #e2ebf4;
+  height: 43px;
+  padding-left: 15px;
+  border-radius: 8px;
+  border: 1px solid #1a1c25;
+  font-size: 15px;
+  width: 79%;
+}
+
+.ChangeUserContainer .UserAdd {
+  margin-left: 10px;
+  background-color: #4945d7;
+  width: 18%;
+  height: 43px;
+  padding-left: 0;
+  text-align: center;
+  font-weight: bold;
+}
+
+.ChangeUserContainer .UserAdd:hover {
+  background-color: #3632a0;
+  cursor: pointer;
+}
+
+.UserSwitch {
+  margin-bottom: 10px;
+}
+
+.ChangeUserContainer button {
+  font-size: 17px;
+  background-color: #090b10;
+  box-shadow: 0 0 13px 3px hsl(0, 0%, 0%, 20%) inset;
+  border-radius: 8px;
+  border: 1px solid #1a1c25;
+  height: 50px;
+  color: #e2ebf4;
+  text-align: left;
+  padding-left: 15px;
+  position: relative;
+}
+
+.ChangeUserContainer button:hover {
+  cursor: pointer;
+}
+
+.ChangeUserContainer button img {
+  position: absolute;
+  right: 16px;
+  margin-top: 3px;
+}
+
+.SwitchUser {
+  width: 90px;
+  height: 31px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #796bfe;
+  background-color: hsl(0, 0%, 0%, 0%);
+  border-radius: 8px;
+  border: 2px solid #796bfe;
+}
+
+.Hidden {
+  display: none;
+}
+
+.SwitchUser:hover {
+  border: solid 2px #6656f3;
+  color: #6656f3;
+  cursor: pointer;
+}
+
+.AddUserButton {
+  background-color: #4945d7;
+  box-shadow: 0 0 13px 3px hsl(0, 0%, 0%, 20%) inset;
+  width: 130px;
+  height: 43px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  right: 16px;
+  border: none;
+}
+
+.AddUserContainer {
+  background-color: #0f1015;
+  box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  color: #f7fbff;
+  display: flex;
+  flex-direction: column;
+  font-size: 10px;
+  font-weight: 100;
+  padding: 20px 26px 25px 26px;
+  width: 90%;
+  justify-content: center;
+  height: 200px;
+  position: absolute;
+  top: 160px;
+  z-index: 100;
+}
+
+.UserInputSecondary {
+  background-color: #090b10;
+  box-shadow: 0 0 13px 3px hsl(0, 0%, 0%, 20%) inset;
+  color: #e2ebf4;
+  height: 35px;
+  padding-left: 15px;
+  border-radius: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #1a1c25;
+  font-size: 15px;
+  width: 100%;
+}
+
+.UserAddSecondary {
+  background-color: #4945d7;
+  box-shadow: 0 0 13px 3px hsl(0, 0%, 0%, 20%) inset;
+  width: 100%;
+  height: 35px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.AddUserButton img {
+  margin-right: 8px;
+}
+
+@media (max-width: 350px) {
+  .Hidden {
+    display: block;
+  }
+  .SwitchUser,
+  .UserContainer,
+  .UserInput,
+  .ChangeUserContainer h2,
+  .ChangeUserContainer h3,
+  .UserSwitch,
+  .UserAdd {
+    display: none;
+  }
+
+  .ChangeUserContainer {
+    margin-top: 40px;
+    width: 95%;
+    flex-direction: column-reverse;
+    padding: 20px 10px 20px 10px;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .AddUser {
+    justify-content: flex-end;
+  }
+}
