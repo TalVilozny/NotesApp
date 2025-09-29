@@ -6,7 +6,7 @@ A modern, simple, and intuitive note-taking application that helps you organize 
 
 ## 🌐 Demo
 
-Experience NotesApp live here: [https://digitalhelp.vercel.app](https://digitalhelp.vercel.app)
+Experience NotesApp live here: [https://mynotemanager.vercel.app/](https://mynotemanager.vercel.app/)
 
 ---
 
