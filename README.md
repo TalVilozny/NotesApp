@@ -1,39 +1,56 @@
-# React Project
+# NotesApp
 
-## Summary
+A modern, simple, and intuitive note-taking application that helps you organize your thoughts and tasks effortlessly. Keep track of your ideas, set priorities, and never lose an important note again.
 
-This is your ReactJS project. Ensure that each milestone is submitted to your GitHub repository.
+---
 
-### v1.0
+## 🌐 Demo
 
-#### Features
+Experience NotesApp live here: [https://digitalhelp.vercel.app](https://digitalhelp.vercel.app)
 
-- When clicking "add note" a new note will be created with an empty state.
-- Note should be saved to local storage on "blur" event.
-- When clicking on one of the notes the information of that note should be dispolayed on the form, and should be saved on blur.
-- After saving show the "Saved!" indication.
-- The note name on the list should be the title.
-- Build the Note app responsive UI, try and break down the UI to small components as much as you can.
-- Build the routing, make sure to notice the difference between the mobile version and the desktop version.
+---
 
-### v2.0
+## 📝 Features
 
-#### Features
+- **Add Notes Quickly** – Create notes in seconds with a clean input interface.
+- **Priority Levels** – Tag your notes with High, Medium, or Low priority.
+- **Edit & Delete** – Update or remove notes with ease.
+- **Responsive Design** – Works beautifully on desktop and mobile devices.
+- **Local Storage** – Your notes stay saved even after refreshing your browser.
 
-- Add priority to the input options with the values low, medium and high
-- Sort the notes by priority
+---
 
-### v2.1
+## 🛠 Tech Stack
 
-#### Features
+| Technology | Purpose                       |
+| ---------- | ----------------------------- |
+| React      | Frontend framework            |
+| JavaScript | Core logic & functionality    |
+| CSS        | Styling and layout            |
+| Vite       | Development and build tooling |
+| ESLint     | Code quality and formatting   |
 
-- Save to firebase instead of localstorage
+---
 
-### v3.0
+## 🚀 Getting Started
 
-#### Features
+### Prerequisites
 
-- Add users support, each user should have a seperate list.
-- You can create a user using the users modal, the modal should show the users list as well as allow to create a new user.
-- Notice the difference in flow between the mobile version and the desktop version.
-- On the desktop version notice the user indication on the top right corner, this should show the current user
+- Node.js >= 18
+- npm >= 9
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/TalVilozny/NotesApp.git
+
+# Go into the project folder
+cd NotesApp
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```

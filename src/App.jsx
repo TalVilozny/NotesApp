@@ -28,7 +28,7 @@ function App() {
   const Location = useLocation();
   const NotesAppPath = Location.pathname === "/NotesApp";
 
-  const getUserNotesKey = () => `Notes_${CurrentUser.name || "User1"}`;
+  const UserNotesKey = () => `Notes_${CurrentUser.name || "User1"}`;
 
   useEffect(() => {
     const HandleResize = () => {
@@ -62,7 +62,7 @@ function App() {
 
   useEffect(() => {
     let SavedNotes = [];
-    const userNotesKey = getUserNotesKey();
+    const userNotesKey = UserNotesKey();
     try {
       const notesData = localStorage.getItem(userNotesKey);
 
@@ -107,7 +107,7 @@ function App() {
 
   const HandleAddNote = () => {
     let SavedNotes = [];
-    const userNotesKey = getUserNotesKey();
+    const userNotesKey = UserNotesKey();
     try {
       const notesData = localStorage.getItem(userNotesKey);
       if (notesData && notesData !== "undefined") {
@@ -172,7 +172,9 @@ function App() {
                 <img className="Return ReturnHidden" src={Return} />
               </button>
             </NavLink>
-            My Notes App
+            {window.matchMedia("(max-width: 350px)").matches
+              ? CurrentUser.name
+              : "My Notes App"}
           </h2>
           <div className="Line LineHidden"></div>
           <NavLink to={`AddNote`}>
@@ -240,7 +242,6 @@ function App() {
         </div>
         <div className="Main" style={{ height: MainHeight }}>
           <User />
-
           <Routes>
             <Route path="/AddNote/User" element={<ChangeUser />} />
             <Route
